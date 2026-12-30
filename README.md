@@ -3,10 +3,10 @@
 A 16-bit ALU written in Verilog, designed for the Tiny Tapeout IHP flow as `tt_um_alu_bns`. The project is built on top of this workshop template.
 
 ## Features
-- Ripple-Carry Adder (RCA) and Carry-Lookahead Adder (CLA)
-- Array Multiplier and Wallace-style multiplier
+- 16-bit Carry-Lookahead Adder (CLA)
+- 16x16 multiplier using partial-product summation (Wallace-style module)
 - Bitwise logic (AND, OR, XOR)
-- Barrel shifter and popcount
+- Barrel shifter (left/right) and popcount
 - Magnitude comparator
 
 ## Structure
