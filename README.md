@@ -1,3 +1,26 @@
+# My Project: 16-bit ALU & Processing Core (Verilog)
+
+A 16-bit ALU written in Verilog, designed for the Tiny Tapeout IHP flow as `tt_um_alu_bns`. The project is built on top of this workshop template.
+
+## Features
+- Ripple-Carry Adder (RCA) and Carry-Lookahead Adder (CLA)
+- Array Multiplier and Wallace-style multiplier
+- Bitwise logic (AND, OR, XOR)
+- Barrel shifter and popcount
+- Magnitude comparator
+
+## Structure
+- `src/Project_V2.v`: top-level wrapper `tt_um_alu_bns`, loads operands byte by byte and controls the ALU
+- `src/*_tb.v`: testbenches
+
+## Build status
+![gds](https://github.com/ziadmokhtar1253-gif/ttihp-verilog-template/actions/workflows/gds/badge.svg)
+![test](https://github.com/ziadmokhtar1253-gif/ttihp-verilog-template/actions/workflows/test/badge.svg)
+
+---
+
+## Workshop template notes
+
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
 # Tiny Tapeout Verilog Project Template
