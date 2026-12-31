@@ -1,21 +1,54 @@
-# My Project: 16-bit ALU & Processing Core (Verilog)
+# 16-bit ALU & Processing Core (Verilog)
 
-A 16-bit ALU written in Verilog, designed for the Tiny Tapeout IHP flow as `tt_um_alu_bns`. The project is built on top of this workshop template.
+A 16-bit ALU written in Verilog, designed for the Tiny Tapeout IHP flow as `tt_um_alu_bns`. The repository is based on the Tiny Tapeout workshop template.
 
-## Features
-- 16-bit Carry-Lookahead Adder (CLA)
-- 16x16 multiplier using partial-product summation (Wallace-style module)
-- Bitwise logic (AND, OR, XOR)
-- Barrel shifter (left/right) and popcount
-- Magnitude comparator
-
-## Structure
-- `src/Project_V2.v`: top-level wrapper `tt_um_alu_bns`, loads operands byte by byte and controls the ALU
-- `src/*_tb.v`: testbenches
-
-## Build status
 ![gds](https://github.com/ziadmokhtar1253-gif/ttihp-verilog-template/actions/workflows/gds/badge.svg)
 ![test](https://github.com/ziadmokhtar1253-gif/ttihp-verilog-template/actions/workflows/test/badge.svg)
+
+## Features
+
+- **16-bit carry-lookahead adder** built from four 4-bit CLA blocks.
+- **16x16 combinational multiplier** that generates partial products and sums them into a 32-bit result.
+- **Bitwise logic:** AND, OR, XOR.
+- **Shift and popcount:** logical left/right shift by `B[3:0]`, and population count of `A`.
+- **Comparator:** reports equal, greater-than, or less-than between `A` and `B`.
+
+## Operations
+
+| opcode | Operation |
+|--------|-----------|
+| `000`, `001` | 16-bit addition (CLA) |
+| `010`, `011` | 16x16 multiplication (32-bit result) |
+| `100` | Bitwise logic (selected by `sub_op`: AND / OR / XOR) |
+| `101` | Shift (`sub_op` 00: left, 01: right) |
+| `110` | Comparison |
+| `111` | Popcount of `A` |
+
+## Register Interface
+
+Tiny Tapeout exposes only 8 input and 8 output pins, so operands are loaded one byte at a time and the 32-bit result is read out in bytes.
+
+**Loading** (`uio_in[4]` = `ld`, `uio_in[7:5]` = `reg_sel`, data on `ui_in`):
+
+| reg_sel | Target |
+|---------|--------|
+| `000` | `A[7:0]` |
+| `001` | `A[15:8]` |
+| `010` | `B[7:0]` |
+| `011` | `B[15:8]` |
+| `100` | Control: opcode `[2:0]`, sub-op `[4:3]`, carry-in `[5]` |
+| `101` | Start: latch the result |
+
+**Reading** (`uio_in[1:0]` = `read_sel`): selects which byte of the 32-bit result appears on `uo_out`. `uio_out[3]` shows Valid and `uio_out[2]` shows Cout.
+
+## Structure
+
+- `src/project.v`: top-level wrapper `tt_um_alu_bns`, loads operands byte by byte and controls the ALU.
+- `alu_core`, `cla_adder_16bit`, `cla_4bit`, `wallace_tree_mult_16bit`, `logic_unit`, `shift_popcount_unit`, `comparator_unit`: the ALU submodules.
+
+## Testing
+
+Testbenches are included in the repository, and GitHub Actions runs the checks on every push.
 
 ---
 
